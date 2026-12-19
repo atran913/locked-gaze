@@ -1,0 +1,34 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "GUARDRAIL FILE (CODEOWNERS). Renovate opens PRs; it never merges. The reviewer app reviews and agent-merge auto-merges under the agent policy. Majors get `human`.",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":disableDependencyDashboard"
+  ],
+  "timezone": "America/Los_Angeles",
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "automerge": false,
+  "platformAutomerge": false,
+  "labels": ["dependencies"],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "vulnerabilityAlerts": {
+    "labels": ["dependencies", "security"],
+    "minimumReleaseAge": null
+  },
+  "packageRules": [
+    {
+      "description": "Minor and patch updates: one grouped PR per run.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+      "groupName": "minor and patch",
+      "groupSlug": "minor-patch"
+    },
+    {
+      "description": "Majors wait for Anthony.",
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["human"]
+    }
+  ]
+}
